@@ -435,10 +435,6 @@ with settings_col:
         f"({direction_text(orientation, entry_direction)})"
     )
 
-    st.caption(f"Counter direction setting: `{entry_direction}`")
-
-
-
     if st.button("Suggest line automatically"):
 
         try:
