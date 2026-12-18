@@ -1,0 +1,19 @@
+# CPU-only PyTorch (much smaller than the default CUDA build; no GPU needed)
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+torchvision
+
+# YOLO11n detection + ByteTrack tracking
+ultralytics>=8.3.0
+lap>=0.5.12
+
+# Web interface
+streamlit>=1.50
+
+# Video reading / writing
+opencv-python-headless>=4.8
+imageio-ffmpeg>=0.5
+
+# Other
+numpy
+PyYAML
