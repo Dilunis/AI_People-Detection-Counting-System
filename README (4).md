@@ -139,7 +139,6 @@ The two synthetic clips move real photos of people (from Ultralytics' sample ima
 - Dense crowd near the shop on the left: overlapping people can share or swap IDs, so some crossings may be missed.
 - The camera is hand-held and moves slightly near the end of the clip.
 
-> Fill in the expected values for the real clip by watching it and counting the crossings by hand.
 
 ## Known limitations
 
@@ -187,5 +186,5 @@ The two synthetic clips move real photos of people (from Ultralytics' sample ima
 |---|---|
 | Hosting | Streamlit Community Cloud |
 | URL | https://ai-detection-counting-system.streamlit.app/ |
-| Hardware | _[CPU only – shared cloud instance / your PC model]_ |
+| Hardware | CPU only – shared Streamlit Community Cloud instance (no GPU) |
 | Example processing time | 10.6 s clip (1280×720, 312 frames) → 48.3 s |
