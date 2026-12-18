@@ -7,8 +7,8 @@ pretrained **YOLO11n** model, tracks them with **ByteTrack**, and counts
 
 Prepared for the **WEBTEZZA PVT LTD – AI Developer Intern Technical Assessment**.
 
-- **Live application:** _[add your Streamlit Cloud URL]_
-- **Screen recording:** _[add link]_
+- **Live application:** https://ai-detection-counting-system.streamlit.app/
+- **Screen recording:** https://github.com/Dilunis/AI_People-Detection-Counting-System
 
 ---
 
