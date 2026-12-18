@@ -164,7 +164,7 @@ The two synthetic clips move real photos of people (from Ultralytics' sample ima
 
 | Item | Value |
 |---|---|
-| Hosting | _[e.g. Streamlit Community Cloud]_ |
-| URL | _[app URL]_ |
+| Hosting | Streamlit Community Cloud |
+| URL | https://ai-detection-counting-system.streamlit.app/ |
 | Hardware | _[CPU only – shared cloud instance / your PC model]_ |
 | Example processing time | _[e.g. 10.6 s clip → N s, as shown in the app]_ |
