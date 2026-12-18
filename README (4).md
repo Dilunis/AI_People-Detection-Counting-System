@@ -72,7 +72,7 @@ python -m pytest -q
 | Package | Purpose |
 |---|---|
 | torch, torchvision (CPU build) | Required by Ultralytics; the CPU build keeps the install small |
-| ultralytics | YOLO11n detection and ByteTrack tracking |
+| ultralytics | ultralytics-opencv-headless	YOLO11n detection and ByteTrack tracking |
 | lap | Assignment solver required by ByteTrack |
 | streamlit | Web interface |
 | opencv-python-headless | Video reading, drawing annotations, writing frames |
@@ -156,8 +156,29 @@ The two synthetic clips move real photos of people (from Ultralytics' sample ima
 ## AI tools and external code disclosure
 
 - **AI tools:** Claude (Anthropic) was used to review my code, find bugs, and help write the updated `counter.py` (confirmation frames, turn-back handling, event log), `detector.py` (ByteTrack configuration), `movement.py` (suggestion logic), the boundary configuration UI in `app.py`, the unit tests, the test-video script and this README.
-- **My own work:** _[describe honestly: e.g. the original app structure and first versions of the modules, the stable-side counting idea, choosing YOLO11n + ByteTrack, the EXIT-side idea, the UI layout decisions, running and checking the tests, deployment …]_
-- **What I verified and modified myself:** _[e.g. ran the app locally, tested the clips, counted the real clip by hand, reviewed every module, changed …]_
+- **My own work:** Built the first working version of the application myself: the Streamlit
+    interface, video upload and validation, YOLO11n person detection with
+    ByteTrack tracking (`detector.py`, `tracker.py`), a first line-crossing
+    counter with a stable-side margin (`counter.py`), automatic movement
+    analysis (`movement.py`), the live preview with IN / OUT metrics and the
+    H.264 output video with a download button.
+  - Chose YOLO11n and ByteTrack so the app can run on a CPU and on free hosting.
+  - Identified from the pedestrian test clip that counting must follow the real
+    exit door (people walking towards the exit = OUT, people coming in = IN),
+    which led to the "Where is the EXIT?" option.
+  - Decided to keep my original simple, single-page UI layout and header
+    instead of a more complex dashboard.
+  - Noticed that people already near the exit door were not counted, and
+    evaluated a zone-based alternative before deciding to keep line-crossing
+    counting (documented under Known limitations).
+  - Set up the GitHub repository and deployed the app on Streamlit Community
+    Cloud, including fixing the OpenCV dependency error during deployment.
+- **What I verified and modified myself:**  Ran the application locally and on the hosted URL with the test clips
+    listed in the Test summary.
+  - Compared the results for different line positions on the pedestrian clip
+    (x = 950 and x = 464) and recorded the observations above.
+  - Changed the upload limit from 25 MB to 30 MB.
+  - Integrated the AI-suggested Counting Boundary section into my own `app.py`.
 - **External code / assets:** Ultralytics YOLO11n pretrained weights and its built-in ByteTrack implementation; Ultralytics sample image `bus.jpg` (used only to create the synthetic test clips); Streamlit, OpenCV and FFmpeg via imageio-ffmpeg.
 
 ## Deployment
@@ -167,4 +188,4 @@ The two synthetic clips move real photos of people (from Ultralytics' sample ima
 | Hosting | Streamlit Community Cloud |
 | URL | https://ai-detection-counting-system.streamlit.app/ |
 | Hardware | _[CPU only – shared cloud instance / your PC model]_ |
-| Example processing time | _[e.g. 10.6 s clip → N s, as shown in the app]_ |
+| Example processing time | 10.6 s clip (1280×720, 312 frames) → 48.3 s |
