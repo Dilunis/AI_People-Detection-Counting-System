@@ -4,7 +4,8 @@ torch
 torchvision
 
 # YOLO11n detection + ByteTrack tracking
-ultralytics>=8.3.0
+# (headless build of Ultralytics: uses opencv-python-headless, no libGL/glib needed on the server)
+ultralytics-opencv-headless>=8.3.0
 lap>=0.5.12
 
 # Web interface
