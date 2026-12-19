@@ -8,7 +8,7 @@ pretrained **YOLO11n** model, tracks them with **ByteTrack**, and counts
 Prepared for the **WEBTEZZA PVT LTD – AI Developer Intern Technical Assessment**.
 
 - **Live application:** https://ai-detection-counting-system.streamlit.app/
-- **Screen recording:** https://github.com/Dilunis/AI_People-Detection-Counting-System
+- **Screen recording:** [Watch the demo (Google Drive)](https://drive.google.com/file/d/1vi9zoqlYtpaXqHRBdaWNrg2qCtCXLFBj/view?usp=sharing)
 
 ---
 
@@ -129,15 +129,20 @@ The two synthetic clips move real photos of people (from Ultralytics' sample ima
 
 | Test clip | Boundary | Expected IN | Actual IN | Expected OUT | Actual OUT | Observations |
 |---|---|---:|---:|---:|---:|---|
-| `test_vertical.mp4` (synthetic, 1280×720, 16 s) | Vertical x=640, EXIT Left | 3 | 3 | 1 | 1 | Two people crossed at the same time in opposite directions; a turn-back inside the margin was not counted; a fast crossing was counted; the same ID was kept through a 16-frame disappearance |
-| `test_horizontal.mp4` (synthetic, 1280×720, 16 s) | Horizontal y=470, EXIT Top | 1 | 1 | 2 | 2 | Simultaneous opposite crossings; a person standing inside the margin band was not counted; fast exit counted |
-| Pedestrian_flow_bottlenecks.mp4 (real, 1280×720, 10.6 s) | Vertical x=464, EXIT Right | _[count manually]_ | 3 | _[count manually]_ | 5 | Station concourse with two openings and a crowd. See the failure notes below |
+| People_Walking_Free_Stock_Footage.mp4 (real, 1280×720, 116.7 s, 3497 frames) | Vertical x=737, EXIT Right  | 3 | 22 | 1 | 34 | Hand-held camera that walks with the crowd and several scene cuts (Oxford Street → riverside bridge). Most people walk towards or away from the camera, not across the line, so many are never counted. When the scene changes, the line lands on a new place, and people near it can be counted by mistake. This clip does not suit a fixed counting line; see the notes below|
+| The_CCTV_People_Demo_2.mp4 (real, 1280×720, 77.4 s, 1935 frames) | Vertical x=640, EXIT Right | 1 | 11 | 2 | 14 | Fixed rainy-street CCTV camera. People walk along the pavement (towards / away from the camera) and some cross the street; many carry umbrellas. A vertical line at x=640 counts only sideways movement, so people walking straight along the pavement on one side of the line are not counted. Umbrellas and partial occlusion near the shop front can cause ID switches. The last ~4 s is a title card with no people  |
+|Pedestrian_flow_bottlenecks.mp4 (real, 1280×720, 10.6 s, 312 frames) | Vertical x=457, EXIT Right | _[count manually]_ | 5 | _[count manually]_ | 6| Station concourse with two openings and a dense crowd near the shop on the left. The line is placed where people from the middle opening and people heading to the right-hand EXIT both cross. See the failure notes below |
 
 **Failure notes for the real clip:**
 - With the line at **x=950** (in front of the right-hand EXIT door) the app counted **IN 0 / OUT 4**. People who enter through the middle opening never reach that line, so they were missed. Moving the line to x=464 (the suggested position) captured them (**IN 3 / OUT 5**).
 - People who were already between the line and the door in the first frame are never counted, because they don't cross the line during the video.
 - Dense crowd near the shop on the left: overlapping people can share or swap IDs, so some crossings may be missed.
 - The camera is hand-held and moves slightly near the end of the clip.
+- **Notes for the People Walking clip:**
+- The camera is hand-held and moves with the people, so a line fixed in image coordinates does not stay at one place in the real scene.
+- The clip contains several scene cuts. After each cut the line falls on a different part of the street.
+- Most people walk along the street (towards or away from the camera), so a vertical line catches only those who move sideways across it. The automatic suggestion was x = 992 (Medium confidence); x = 737 was used.
+- Result: IN 22 / OUT 34. These counts should be treated as unreliable for this type of footage.
 
 
 ## Known limitations
