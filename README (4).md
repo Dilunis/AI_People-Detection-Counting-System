@@ -72,7 +72,7 @@ python -m pytest -q
 | Package | Purpose |
 |---|---|
 | torch, torchvision (CPU build) | Required by Ultralytics; the CPU build keeps the install small |
-| ultralytics | ultralytics-opencv-headless	YOLO11n detection and ByteTrack tracking |
+| ultralytics-opencv-headless | YOLO11n detection and ByteTrack tracking(Ultralytics built on headless OpenCV, so the server needs no GUI libraries) |
 | lap | Assignment solver required by ByteTrack |
 | streamlit | Web interface |
 | opencv-python-headless | Video reading, drawing annotations, writing frames |
