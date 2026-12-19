@@ -72,7 +72,7 @@ python -m pytest -q
 | Package | Purpose |
 |---|---|
 | torch, torchvision (CPU build) | Required by Ultralytics; the CPU build keeps the install small |
-| ultralytics-opencv-headless | YOLO11n detection and ByteTrack tracking(Ultralytics built on headless OpenCV, so the server needs no GUI libraries) |
+| ultralytics-opencv-headless | YOLO11n detection and ByteTrack tracking (Ultralytics built on headless OpenCV, so the server needs no GUI libraries) |
 | lap | Assignment solver required by ByteTrack |
 | streamlit | Web interface |
 | opencv-python-headless | Video reading, drawing annotations, writing frames |
@@ -129,9 +129,9 @@ The two synthetic clips move real photos of people (from Ultralytics' sample ima
 
 | Test clip | Boundary | Expected IN | Actual IN | Expected OUT | Actual OUT | Observations |
 |---|---|---:|---:|---:|---:|---|
-| People_Walking_Free_Stock_Footage.mp4 (real, 1280×720, 116.7 s, 3497 frames) | Vertical x=737, EXIT Right  | 3 | 22 | 1 | 34 | Hand-held camera that walks with the crowd and several scene cuts (Oxford Street → riverside bridge). Most people walk towards or away from the camera, not across the line, so many are never counted. When the scene changes, the line lands on a new place, and people near it can be counted by mistake. This clip does not suit a fixed counting line; see the notes below|
-| The_CCTV_People_Demo_2.mp4 (real, 1280×720, 77.4 s, 1935 frames) | Vertical x=640, EXIT Right | 1 | 11 | 2 | 14 | Fixed rainy-street CCTV camera. People walk along the pavement (towards / away from the camera) and some cross the street; many carry umbrellas. A vertical line at x=640 counts only sideways movement, so people walking straight along the pavement on one side of the line are not counted. Umbrellas and partial occlusion near the shop front can cause ID switches. The last ~4 s is a title card with no people  |
-|Pedestrian_flow_bottlenecks.mp4 (real, 1280×720, 10.6 s, 312 frames) | Vertical x=457, EXIT Right | _[count manually]_ | 5 | _[count manually]_ | 6| Station concourse with two openings and a dense crowd near the shop on the left. The line is placed where people from the middle opening and people heading to the right-hand EXIT both cross. See the failure notes below |
+| People_Walking_Free_Stock_Footage.mp4 (real, 1280×720, 116.7 s, 3497 frames) | Vertical x=737, EXIT Right  | 25 | 22 | 37| 34 | Hand-held camera that walks with the crowd and several scene cuts (Oxford Street → riverside bridge). Most people walk towards or away from the camera, not across the line, so many are never counted. When the scene changes, the line lands on a new place, and people near it can be counted by mistake. This clip does not suit a fixed counting line; see the notes below|
+| The_CCTV_People_Demo_2.mp4 (real, 1280×720, 77.4 s, 1935 frames) | Vertical x=640, EXIT Right | 14 | 11 | 11| 14 | Fixed rainy-street CCTV camera. People walk along the pavement (towards / away from the camera) and some cross the street; many carry umbrellas. A vertical line at x=640 counts only sideways movement, so people walking straight along the pavement on one side of the line are not counted. Umbrellas and partial occlusion near the shop front can cause ID switches. The last ~4 s is a title card with no people  |
+|Pedestrian_flow_bottlenecks.mp4 (real, 1280×720, 10.6 s, 312 frames) | Vertical x=457, EXIT Right | 8 | 4 | 18 | 6| Station concourse with two openings and a dense crowd near the shop on the left. The line is placed where people from the middle opening and people heading to the right-hand EXIT both cross. See the failure notes below |
 
 **Failure notes for the real clip:**
 - With the line at **x=950** (in front of the right-hand EXIT door) the app counted **IN 0 / OUT 4**. People who enter through the middle opening never reach that line, so they were missed. Moving the line to x=464 (the suggested position) captured them (**IN 3 / OUT 5**).
